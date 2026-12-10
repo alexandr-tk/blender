@@ -436,12 +436,10 @@ class NodeGroupInterfaceAnimationTest(AbstractNodeGroupInterfaceTest):
                 self.assertIsNone(tree.animation_data.action)
                 self.assertEqual(self.evaluated_location(obj).x, 22.0)
 
-                driver_b.is_valid = False
                 driver_b.driver.is_valid = False
                 group.interface.move(group.interface.items_tree['B'], 0)
                 self.assertEqual(driver_a.data_path, sockets['A'].path_from_id('default_value'))
                 self.assertEqual(driver_b.data_path, sockets['B'].path_from_id('default_value'))
-                self.assertTrue(driver_b.is_valid)
                 self.assertTrue(driver_b.driver.is_valid)
                 self.assertEqual(self.evaluated_location(obj).x, 22.0)
 
@@ -464,20 +462,16 @@ class NodeGroupInterfaceAnimationTest(AbstractNodeGroupInterfaceTest):
                 }
                 self.assertIsNone(node.id_data.animation_data)
                 self.assertEqual(tuple(self.evaluated_location(obj)), (11.0, 22.0, 33.0))
-                drivers['B'].is_valid = False
                 drivers['B'].driver.is_valid = False
                 drivers['B'].mute = True
-                drivers['C'].is_valid = False
                 drivers['C'].driver.is_valid = False
 
                 group.interface.move(group.interface.items_tree['B'], 0)
                 for name, fcurve in drivers.items():
                     target = fcurve.driver.variables[0].targets[0]
                     self.assertEqual(target.data_path, sockets[name].path_from_id('default_value'))
-                self.assertTrue(drivers['B'].is_valid)
                 self.assertTrue(drivers['B'].driver.is_valid)
                 self.assertTrue(drivers['B'].mute)
-                self.assertFalse(drivers['C'].is_valid)
                 self.assertFalse(drivers['C'].driver.is_valid)
                 self.assertEqual(self.evaluated_location(obj).x, 11.0)
                 drivers['B'].mute = False

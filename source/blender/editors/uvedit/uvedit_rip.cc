@@ -12,7 +12,6 @@
 
 #include "MEM_guardedalloc.h"
 
-#include "BLI_ghash.hh"
 #include "BLI_linklist_stack.hh"
 #include "BLI_math_vector_c.hh"
 #include "BLI_utildefines.hh"
@@ -738,7 +737,7 @@ static bool uv_rip_object(
 {
   const ToolSettings *ts = scene->toolsettings;
 
-  BMesh *bm = BKE_editmesh_bmesh_get_for_write(obedit);
+  BMesh *bm = BKE_editmesh_bmesh_ensure(obedit);
 
   if (ts->uv_flag & UV_FLAG_SELECT_SYNC) {
     uvedit_select_prepare_sync_select(scene, bm);
@@ -976,6 +975,9 @@ static wmOperatorStatus uv_rip_exec(bContext *C, wmOperator *op)
   }
 
   if (!changed_multi) {
+    if (!BKE_reports_contain(op->reports, RPT_WARNING)) {
+      BKE_report(op->reports, RPT_WARNING, "No UVs to rip");
+    }
     return OPERATOR_CANCELLED;
   }
   return OPERATOR_FINISHED;
