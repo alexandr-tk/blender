@@ -114,7 +114,7 @@ static void fillet_grease_pencil(GreasePencil &grease_pencil,
       continue;
     }
     const bke::GreasePencilLayerFieldContext field_context(
-        grease_pencil, AttrDomain::Curve, layer_index);
+        grease_pencil, AttrDomain::Point, layer_index);
     bke::CurvesGeometry dst_curves = fillet_curve(src_curves,
                                                   mode,
                                                   field_context,
